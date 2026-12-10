@@ -162,7 +162,7 @@ footer.foot{color:#9fb5ae;font-size:.8rem;text-align:center;margin:16px 0 8px}
     <div class="slots" id="slots" aria-label="Összegyűjtött betűk"></div>
     <div class="topbtns">
       <span class="clock" id="clock">⌚ 15:12</span>
-      
+      <button class="btn ghost" id="btnTeacher">Tanári tudnivalók</button>
       <button class="btn ghost" id="btnStory">Előzmények</button>
     </div>
   </header>
@@ -836,7 +836,7 @@ const INTRO = `
 <p class="story">A kulcslyukon át Juli suttogása: „A kisasszonynak van egy pótkulcsa, a titkos dobozában az asztalon. A zára tízbetűs. A kisasszony mindent rejtvényekbe dugott, ahogy Sebestyén úr tanította neki – tíz tárgy, tíz betű. És még valamit: a kisasszony azt írta, ma este minden eldől…”</p>
 <p class="story">Az ablakon túl már narancsszínű az ég. Meg kell találnia Lenkét – és a szobából is ki kell jutnia.</p>
 <div class="box fun"><h5>Hogyan játssz?</h5><ul>
-<li>Kattints a szoba tárgyaira. Tartsd nyitva a szemed, és nézz utána mindennek a nyomokhoz csatolt dokumentumokban – ott mindent megtalálsz, ami segít a rejtély megoldásában.</li>
+{{NOTEHINT}}<li>Kattints a szoba tárgyaira. Tartsd nyitva a szemed, és nézz utána mindennek a nyomokhoz csatolt dokumentumokban – ott mindent megtalálsz, ami segít a rejtély megoldásában.</li>
 <li>A színes dobozok: <span style="color:#1f4a45">✎ magyarázat</span> · <span style="color:#8a6414">✦ érdekesség</span> · <span style="color:#7b3a5c">🔍 forráskritika</span> · <span style="color:#3d5a80">⟶ előretekintés</span> (amit 1896-ban még senki sem tudhatott – egy mai történész lábjegyzetei) · <span style="color:#8a5a12">⚖ vitatott értelmezés</span>.</li>
 <li>Elakadtál? Minden rejtvénynél két segítség kérhető. A rossz válasz sem baj: a visszajelzés megmutatja, mit érdemes újraolvasni.</li></ul></div>`;
 
@@ -854,15 +854,52 @@ const PLACES = [
  {t:'A Gizella téri földalatti-megálló', ok:false, fb:'Romantikus hely – itt találkoztak először –, de ez nem híd, és ezüst szegecs sincs benne.'},
  {t:'Erzsébet híd', ok:false, fb:'Az Erzsébet híd 1896-ban még nem létezett: 1903-ban adták át.'}];
 
-const ENDING = `
+const ARRIVAL = `
 <p class="story">A pótkulcs fordul a zárban. Lerohan a cselédlépcsőn, Juli a nyomában. A Nagykörúton villamosra ugranak, az Üllői útnál leszállnak, és futva vágnak át a Fővámház elé. A Duna fölött vörös a nap – épp most bukik a budai hegyek mögé.</p>
 <p class="story">A híd pesti kapuja előtt, a gázlámpa alatt két alak áll: Lenke, kalapban, kezében egy papírral – a magántanulói beiratkozás igazolásával –, és mellette egy magas, kissé ügyetlen fiatalember, aki éppen fél térdre ereszkedik a kövezeten.</p>
-<p class="story">És ekkor a körút felől fiáker érkezik: Kőszeghy Tihamér száll ki belőle, Irma nénivel és a rendőrbiztossal. Pillanatnyi csönd. Lenke odalép az apjához, és a kezébe adja a papírt.</p>
+<p class="story">És ekkor a körút felől fiáker érkezik: Kőszeghy Tihamér száll ki belőle, Irma nénivel és a rendőrbiztossal.</p>`;
+
+const ENDING = `
+<p class="story">A kihallgatás végére Kőszeghy úr arca megváltozik. Pillanatnyi csönd. Lenke odalép az apjához, és a kezébe adja a papírt.</p>
 <div class="doc letter"><p>– Nem szöktem meg, apám. Itt vagyok. Orvos leszek – és ha megengedi, Sebestyén Ferenc felesége. Ebben a sorrendben.</p>
 <p>Kőszeghy úr sokáig nézi a papírt. Aztán a fiatalembert. Aztán a hidat, amelyre a király nemrég ezüstöt ütött.</p>
 <p>– Egy Kőszeghy lány… orvos – mondja végül rekedten. – Hát legalább a latinod legyen hibátlan.</p>
 <p>Ferenc feláll, és leporolja a térdét. Juli a kötényébe sír. A rendőrbiztos zavartan megemeli a kalapját, és távozik: itt nincs mit jegyzőkönyvezni.</p></div>
 <p class="story">Ön pedig előveszi a jegyzetfüzetét. Holnap a <i>Fővárosi Futár</i> címlapján nem szöktetésről fog írni.</p>`;
+
+const INTERROGATION_INTRO = `
+<p class="story">Mielőtt bárki megszólalhatna, a rendőrbiztos Önhöz fordul, és előveszi a noteszét.</p>
+<div class="doc letter"><p>– Ön az a riporter, ugye? A cseléd szerint Ön járt a kisasszony szobájában. Akkor most szépen, sorjában mondja el, mit talált ott. Pontosan, kérem – jegyzőkönyvbe megy.</p></div>
+<p class="story">Kőszeghy úr összefont karral áll, Irma néni a legyezőjét markolja. A szoba már messze van, a dokumentumok ott maradtak. <b>Most csak a jegyzeteidre támaszkodhatsz.</b></p>`;
+
+const INTERROGATION_PRACTICE = `<div class="box fun"><h5>Gyakorló mód</h5><p>Ebben a módban a szoba tárgyai a kihallgatás alatt is szabadon megnyithatók.</p></div>`;
+
+const QUESTIONS = [
+ {who:'A rendőrbiztos', q:'Kié a hajójegy, amelyet Kőszeghy úr talált, és miért volt a kisasszony szobájában?', type:'one',
+  options:['Lenkéé – Amerikába akart szökni.','Sebestyén Ferencé – őt küldték volna ki a gyárból.','Jano Kováč kubikosé – Juli azért adta megőrzésre a kisasszonynak, mert a gazda a cseléd holmiját gyanú esetén átvizsgálhatja.','Jano Kováč kubikosé – Juli eladta a kisasszonynak.'], a:[2],
+  ok:'A rendőrbiztos bólint, és áthúz valamit a noteszében: „Tehát nem szöktetés.”'},
+ {who:'Kőszeghy úr', q:'– És milyen jogon akar a lányom érettségizni? Lányok nem érettségiznek!', type:'one',
+  options:['Az 1868-as népiskolai törvény alapján.','Az 1883-as középiskolai törvény óta.','1895 óta a lányok is érettségizhetnek – eleinte magántanulóként, fiúgimnáziumban –, és jelentkezhetnek az orvosi karra.','Csak az 1896-ban nyílt leánygimnáziumban, ahová Lenke már nem járhat.'], a:[2],
+  ok:'Kőszeghy úr hallgat. Lenke felemeli a beiratkozási igazolást.'},
+ {who:'Irma néni', q:'– Ez a Sebestyén úr még csak gimnáziumba sem járt! Hogy lehet belőle mérnök?', type:'one',
+  options:['Sehogy: mérnök csak gimnáziumi érettségivel lehetett valaki.','A reáliskolai érettségi éppen a Műegyetemre jogosított – kiegészítő vizsga sem kellett hozzá.','Latinból kiegészítő vizsgát kellett tennie.','Latinból és görögből is kiegészítő vizsgát kellett tennie.'], a:[1],
+  ok:'Ferenc halkan megjegyzi: „Amo, amas, amat – ennyi latin azért ragadt rám.”'},
+ {who:'Kőszeghy úr', q:'– Egy Kőszeghy lány! A mi birtokunk… – Lenke közbevág: „Mennyi maradt belőle, apám?” Mit mond a riporter?', type:'one',
+  options:['1400 hold – ez 1895-ben is „úri birtok”.','140 hold, kb. 80,5 hektár – 1895-ben ez a 10–200 holdas, közép- és gazdagparaszti sáv.','140 hold – ez még mindig 200 hold feletti úri birtok.','80 hold – törpebirtok.'], a:[1],
+  ok:'Kőszeghy úr elsápad. Hosszan néz a Dunára.'},
+ {who:'Ferenc', q:'– Juli ma este nem mehetett el elbúcsúzni a bátyjától. Melyik paragrafus engedte ezt meg a gazdának, és melyik paragrafus szerint fordulhatott volna Juli a hatósághoz?', type:'one',
+  options:['42. § – a kimenés engedélyhez kötése; 47. § – a hatósághoz fordulás.','44. § – holmi átvizsgálása; 38. § – kártérítés.','46. § – fizetéslevonás; 45. § – sértő kifejezések.','43. § – látogatók tiltása; 42. § – házrend.'], a:[0],
+  ok:'Juli a kötényébe sír. Irma néni lesüti a szemét.'},
+ {who:'A rendőrbiztos', q:'– A jegyzőkönyvbe: miért indulnak el ilyen sokan, mint ez a Jano? Nevezzen meg két okot!', type:'multi',
+  options:['A nemzetiségek lakta peremvidékek lemaradtak, a falusi nép nyomorgott, nem jutott földhöz.','Befejeződtek a nagy állami földmunkák (pl. a Vaskapunál), a kubikosok munka nélkül maradtak.','Az állam ingyen adta a hajójegyet.','A magyarok vándoroltak ki a legnagyobb arányban a népességükhöz képest.'], a:[0,1],
+  ok:'A rendőrbiztos sokáig ír. „Ezt nem csak a jegyzőkönyvbe kéne leírni” – morogja.'},
+ {who:'Irma néni', q:'– És az a tarka váza a lány szobájában? Szörnyűség!', type:'one',
+  options:['Az Iparművészeti Múzeum színeit idézi: Lechner Ödön szecessziója, Zsolnay-kerámia.','Az Operaház neoreneszánsz díszítését idézi: historizmus.','A Vajdahunyad vára mintájára készült: eklektika.','A Szépművészeti Múzeum oszlopsorát idézi: klasszicizáló historizmus.'], a:[0],
+  ok:'„Lechner?” – Irma néni elgondolkodik. – „Hát… legalább magyaros.”'},
+ {who:'Kőszeghy úr', q:'– És végül: hová tartozik ez az ifjú ember? – mutat Ferencre. Hová sorolná a „torlódott társadalom” modellje?', type:'one',
+  options:['Nagybirtokosság és nagypolgárság','Történelmi középosztály','Polgári középosztály','Munkásság'], a:[2],
+  ok:'„Polgár” – ismétli Kőszeghy úr, és most először nem gúnyosan mondja.'}
+];
 
 const EPILOGUE = `
 <div class="box future"><h5>Mi lett volna velük? – fikció és történelem</h5>
@@ -880,19 +917,31 @@ const REFLECT_Q = [
  'Válassz két szereplőt (Juli, Jano, Kőszeghy úr, Ferenc, Lenke): hogyan látta volna mindegyik a millenniumi ünnepséget? Miben különbözne a két nézőpont?',
  'Melyik rejtvénynél kellett a legtöbbször visszaolvasnod? Mi segített végül – és mit csinálnál legközelebb másképp?'];
 
-const TEACHER = '';
+const TEACHER = `
+<p><b>Cél:</b> a dualizmus kori társadalom, életmód és a millennium ismereteinek <i>tanítása</i> egy nyomozásos keretben: minden rejtvény megoldásához szükséges információ ott van az adott tárgy történetében és kitérőiben – előzetes tudás nem kell, a feladatok szövegértésre, adatkezelésre, számolásra és forráskritikára épülnek.</p>
+<p><b>Időigény:</b> kb. 60–90 perc; párban vagy 3 fős csoportban a legjobb. A tárgyak tetszőleges sorrendben megoldhatók. Az előrehaladást a böngésző menti (ugyanazon a gépen folytatható).</p>
+<p><b>Lefedett tartalom (a segédanyag és a vázlat alapján):</b> közlekedés (omnibusz → földalatti), 1873-as egyesítés, Közmunkák Tanácsa, funkcionális negyedek, város–vidék kettőssége, transzformátor; földalatti és forráskritika (London 1890); cselédtörvény, agrárproletár-csoportok; kivándorlás (okok, jelleg, nemzetiségi arányok, Ellis Island, karikatúra), kubikosok, agrármozgalmak; dzsentri, úri középosztály, arisztokrácia, birtokszerkezet 1895, hold–hektár, földkérdés; Eötvös 1868, Trefort 1883, nők felsőoktatása, Hugonnai, nyelvpolitika; millenniumi év eseményei, Hajós, Vígszínház, mozi, kávéház, sport, turizmus; historizmus–szecesszió, Lechner, Zsolnay; Budapest népessége, asszimiláció, munkáslakás, foglalkozási szerkezet, torlódott társadalom; a millennium kettős értékelése.</p>
+<p><b>Fikció és tény:</b> Kőszeghy Lenke, Sebestyén Ferenc és István, Juli, Jano, Kőszeghy Tihamér, Irma néni, Weisz Mór, Hegedűs Ödön, Novák János és a <i>Fővárosi Futár</i> kitaláltak. Valós személyek csak hivatkozásként szerepelnek, kitalált párbeszédben nem.</p>
+<p><b>Jelölések:</b> ⟶ <i>Előretekintés</i> = 1896 után történt (a történet idejében még ismeretlen); ⚖ <i>Vitatott értelmezés</i> = a torlódott társadalom modellje, az asszimiláció és a kivándorlás súlya, a nyelvpolitika szándékossága, a millennium értékelése.</p>
+<p><b>A segédanyagon túl ellenőrzött dátumok:</b> Ezredéves Kiállítás 1896. május 2. – október 31.; első budapesti filmvetítés a Royal szálló kávéházában 1896. május 10. (belépő 50 krajcár); Ferenc József híd átadása 1896. október 4. (ezüst szegecs); Iparművészeti Múzeum: zárókőletétel 1896. október 25., nyilvános megnyitás 1897; első villamos 1887. november 28. (Nyugati–Király utca, 1 km, alsóvezetékes); Hajós Alfréd győzelmei 1896. április 11. Vígszínház: megnyitás 1896. május 1., Jókai-bemutatóval, Fellner és Helmer tervei szerint.</p>
+<p><b>Egyszerűsítések:</b> a 2. tárgy öveit a segédanyag négyes felosztása szerint kezeli (a Belvárost és a Lipótvárost együtt); a 10. tárgy modellszámai kerekített, szemléltető becslések. A „kivándorlók között” adatsor 1899–1913-ra vonatkozik, ezért előretekintésként szerepel.</p>
+<p><b>Képek:</b> a segédanyag (pptx) képei; a mai fotók jelölve vannak.</p>
+<p><b>Jegyzetelés és kihallgatás:</b> a nyomozás elején osszuk ki a <i>Nyomozói jegyzetlapot</i> (külön PDF), még a bevezető elolvasása előtt. A finálé után, a hídon 8 kérdéses kihallgatás következik: mindegyik kérdés két tárgy ismereteit kapcsolja össze. Ilyenkor a szoba dokumentumai csak „visszatéréssel” nyithatók meg; minden visszatérés 5 perccel késlelteti a történetet, és bekerül a diák naplójába (nem pontlevonás, hanem visszajelzés arról, mennyire használható a jegyzete). A telefonos képernyőfotó tilalmát érdemes az elején kimondani.</p>
+<p><b>Gyakorló mód:</b> ha a link végére <code>#gyakorlas</code> kerül, a kihallgatás alatt is szabadon megnyithatók a dokumentumok, és a bevezető nem kéri a jegyzetlapot (otthoni ismétléshez).</p>
+<p><b>Lezárás:</b> a játék végén három metakognitív reflexiós kérdés van; a válaszok és a statisztika (segítségek, próbálkozások) egy gombnyomással vágólapra másolhatók, így beilleszthetők e-mailbe, Classroomba vagy dokumentumba.</p>`;
 
-const TEACHER_MODE = false;
+const TEACHER_MODE = true;
 // ===== állapot =====
 const KEY='millennium-szabaduloszoba-v1';
-let S={name:'',started:false,solved:{},hints:{},tries:{},lockOpen:false,placeDone:false,placeTries:0,refl:['','',''],startedAt:null};
+let S={name:'',started:false,solved:{},hints:{},tries:{},lockOpen:false,placeDone:false,placeTries:0,refl:['','',''],startedAt:null,interDone:false,interOk:{},interTries:{},returns:0};
+const PRACTICE = location.hash==='#gyakorlas';
 try{const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw));}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const solvedCount=()=>ORDER.filter(k=>S.solved[k]).length;
 
-function storyMinutes(){ let m=15*60+12+7*solvedCount(); if(S.placeDone) m=16*60+38; return m; }
+function storyMinutes(){ let m=15*60+12+7*solvedCount(); if(S.placeDone) m=16*60+38+5*(S.returns||0); return m; }
 function renderClock(){
   const m=storyMinutes(), h=Math.floor(m/60), mm=m%60;
   $('#clock').textContent='⌚ '+h+':'+String(mm).padStart(2,'0')+'  ·  '+solvedCount()+'/10';
@@ -919,8 +968,17 @@ function closeModal(){ $('#modal').classList.remove('open'); }
 $('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
 
+let passOnce=false;
 function openSt(k){
   if(k==='final') return openFinal();
+  if(S.placeDone && !S.interDone && !PRACTICE && !passOnce){
+    openModal(`<header><div class="kicker">A szoba messze van</div><h2>Visszamész a nyomokért?</h2></header><div class="body">
+      <p class="story">A rendőrbiztos a noteszét lapozgatja, Kőszeghy úr türelmetlenül toppant. Ha most visszarohansz a Teréz körútra, a nap lemegy, mire visszaérsz – és mindenki látni fogja, hogy a jegyzeteid nem voltak elegek.</p>
+      <p class="small">Eddigi visszatérések: ${S.returns||0}. Minden visszatérés +5 perc a történetben, és bekerül a naplódba.</p>
+      <div class="pactions"><button class="btn" onclick="openInterrogation()">Inkább a jegyzeteimre hagyatkozom</button><button class="btn primary" id="goBack">Mégis visszamegyek</button></div></div>`);
+    $('#goBack').onclick=()=>{ S.returns=(S.returns||0)+1; save(); refresh(); passOnce=true; openSt(k); passOnce=false; };
+    return;
+  }
   if(k==='door') return openModal(`<header><div class="kicker">Az ajtó</div><h2>Kulcsra zárva</h2></header><div class="body">
     <p class="story">Megrángatod a kilincset: hiába. Irma néni a kulcsot magával vitte. A kulcslyukon át Juli suttog: „A pótkulcs a kisasszony titkos dobozában van, az íróasztalon. Tíz tárgy, tíz betű!”</p>
     <p class="small">Az ajtó alatt egy cetli kandikál ki – az a 4. tárgy.</p><div class="pactions"><button class="btn primary" onclick="openSt('s4')">A cetli megnézése</button></div></div>`);
@@ -938,7 +996,7 @@ function openSt(k){
 function showReward(k,fresh){
   const st=STATIONS[k];
   $('#rw').innerHTML=`<div class="reward"><span class="letter">${LETTERS[st.slot]}</span>${st.reward}
-   <div class="pactions"><button class="btn" onclick="closeModal()">Vissza a szobába</button>${solvedCount()===10?`<button class="btn primary" onclick="openFinal()">Irány a titkos doboz!</button>`:''}</div></div>`;
+   <div class="pactions">${(S.placeDone&&!S.interDone)?'<button class="btn primary" onclick="openInterrogation()">Vissza a hídhoz</button>':'<button class="btn" onclick="closeModal()">Vissza a szobába</button>'}${(solvedCount()===10&&!S.placeDone)?`<button class="btn primary" onclick="openFinal()">Irány a titkos doboz!</button>`:''}</div></div>`;
   if(fresh) $('#rw').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function markSolved(k){
@@ -1071,21 +1129,51 @@ function openFinal(){
     $('#plBtn').onclick=()=>{
       const r=document.querySelector('input[name=pl]:checked'); if(!r){ $('#plmsg').className='msg bad'; $('#plmsg').textContent='Válassz helyszínt!'; return; }
       const i=+r.value, o=PLACES[i]; $('#pl'+i).classList.add(o.ok?'ok':'bad','showfb');
-      if(o.ok){ S.placeDone=true; save(); refresh(); setTimeout(openEnding,900); }
+      if(o.ok){ S.placeDone=true; save(); refresh(); setTimeout(openInterrogation,900); }
       else { S.placeTries++; save(); $('#plmsg').className='msg bad'; $('#plmsg').textContent='Nem ott. Olvasd el, miért nem, és válassz újra!'; }
     };
     return;
   }
-  h+=`<div class="pactions"><button class="btn primary" onclick="openEnding()">Tovább a hídhoz</button></div></div>`;
+  h+=`<div class="pactions"><button class="btn primary" onclick="${S.interDone?'openEnding()':'openInterrogation()'}">Tovább a hídhoz</button></div></div>`;
   openModal(h);
 }
 
+function openInterrogation(){
+  if(S.interDone) return openEnding();
+  const done=QUESTIONS.filter((q,i)=>S.interOk[i]).length;
+  let h=`<header><div class="kicker">16:${String(38+5*(S.returns||0)).padStart(2,'0')} · Ferenc József híd, pesti hídfő</div><h2>Kihallgatás a hídon</h2></header><div class="body">${ARRIVAL}${INTERROGATION_INTRO}${PRACTICE?INTERROGATION_PRACTICE:''}
+   <p class="small">Megválaszolt kérdések: <b id="iq">${done}</b>/${QUESTIONS.length} · visszatérések a szobába: ${S.returns||0}</p>`;
+  QUESTIONS.forEach((q,i)=>{
+    const ok=!!S.interOk[i], inp=q.type==='multi'?'checkbox':'radio';
+    h+=`<div class="puzzle" id="iqw${i}"><h3>🗣 ${q.who}</h3><p class="prompt">${q.q}${q.type==='multi'?' <i>(két jó válasz van)</i>':''}</p>
+      <div class="opts">${q.options.map((o,j)=>`<label class="opt ${ok&&q.a.includes(j)?'ok':''}"><input type="${inp}" name="iq${i}" value="${j}" ${ok?'disabled':''} ${ok&&q.a.includes(j)?'checked':''}><span>${o}</span></label>`).join('')}</div>
+      <div class="pactions">${ok?'':`<button class="btn primary" data-q="${i}">Ezt mondom</button>`}</div><div class="msg ${ok?'ok':''}" id="iqm${i}">${ok?q.ok:''}</div></div>`;
+  });
+  h+=`<div class="pactions" id="iqnext">${done===QUESTIONS.length?'<button class="btn primary" onclick="finishInter()">Tovább</button>':''}</div></div>`;
+  openModal(h);
+  document.querySelectorAll('#card [data-q]').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.q, q=QUESTIONS[i];
+    const sel=[...document.querySelectorAll(`input[name=iq${i}]:checked`)].map(x=>+x.value).sort();
+    const m=$('#iqm'+i);
+    if(!sel.length){ m.className='msg bad'; m.textContent='Válassz!'; return; }
+    if(q.type==='multi' && sel.length!==2){ m.className='msg bad'; m.textContent='Két okot nevezz meg!'; return; }
+    const right=JSON.stringify(sel)===JSON.stringify(q.a.slice().sort());
+    if(right){ S.interOk[i]=true; save(); m.className='msg ok'; m.textContent=q.ok; b.remove();
+      document.querySelectorAll(`input[name=iq${i}]`).forEach(x=>{x.disabled=true; if(q.a.includes(+x.value)) x.closest('.opt').classList.add('ok');});
+      const n=QUESTIONS.filter((qq,k)=>S.interOk[k]).length; $('#iq').textContent=n;
+      if(n===QUESTIONS.length) $('#iqnext').innerHTML='<button class="btn primary" onclick="finishInter()">Tovább</button>';
+    } else { S.interTries[i]=(S.interTries[i]||0)+1; save(); m.className='msg bad';
+      m.textContent= S.interTries[i]>=2 ? 'Kőszeghy úr gúnyosan felhúzza a szemöldökét. Nézd meg a jegyzeteidet – vagy ha nincs benne, menj vissza a szobába a nyomért (bármelyik tárgyra kattintva a szobában).' : 'A rendőrbiztos a fejét csóválja: „Ez nem stimmel.” Nézd meg újra a jegyzeteidet!'; }
+  });
+}
+function finishInter(){ S.interDone=true; save(); refresh(); openEnding(); }
+
 function openEnding(){
   const totalHints=ORDER.reduce((a,k)=>a+(S.hints[k]||0),0), totalTries=ORDER.reduce((a,k)=>a+(S.tries[k]||0),0);
-  let h=`<header><div class="kicker">16:38 · Ferenc József híd, pesti hídfő</div><h2>Naplemente</h2></header><div class="body">${ENDING}
+  let h=`<header><div class="kicker">Ferenc József híd, pesti hídfő</div><h2>Alkonyat</h2></header><div class="body">${ENDING}
   <h3 style="color:var(--teal);font-weight:normal;margin-top:22px">Epilógus</h3>${EPILOGUE}
   <div class="puzzle"><h3>🪶 A riporter jegyzetfüzete – visszatekintés</h3>
-   <p class="small">Nyomozói napló: megfejtett tárgyak: ${solvedCount()}/10 · kért segítségek: ${totalHints} · javított próbálkozások: ${totalTries}${S.placeTries?` · helyszín-tévedések: ${S.placeTries}`:''}. Ez nem pontszám: azt mutatja, hol kellett többször visszaolvasnod.</p>
+   <p class="small">Nyomozói napló: megfejtett tárgyak: ${solvedCount()}/10 · kért segítségek: ${totalHints} · javított próbálkozások: ${totalTries}${S.placeTries?` · helyszín-tévedések: ${S.placeTries}`:''} · kihallgatás: ${QUESTIONS.reduce((a,q,i)=>a+(S.interTries[i]||0),0)} téves válasz, ${S.returns||0} visszatérés a szobába. Ez nem pontszám: azt mutatja, hol kellett többször visszaolvasnod.</p>
    ${REFLECT_Q.map((q,i)=>`<p style="margin:12px 0 4px"><b>${i+1}.</b> ${q}</p><textarea id="r${i}">${esc(S.refl[i]||'')}</textarea>`).join('')}
    <div class="namebox" style="margin-top:10px"><label>Név / csapatnév: <input id="pname" value="${esc(S.name||'')}"></label></div>
    <div class="pactions"><button class="btn primary" id="dl">Napló másolása</button><button class="btn" onclick="closeModal()">Vissza a szobába</button></div><div class="msg" id="dlmsg"></div><textarea id="dltxt" readonly style="display:none;min-height:160px;margin-top:8px"></textarea></div></div>`;
@@ -1104,6 +1192,7 @@ function buildLog(){
   L.push('Tárgyankénti napló (segítség / hibás próbálkozás):');
   ORDER.forEach(k=>{const st=STATIONS[k]; L.push(`  ${st.n}. ${st.title}: ${S.solved[k]?'megfejtve':'nincs megfejtve'} · segítség: ${S.hints[k]||0} · hibás próbálkozás: ${S.tries[k]||0}`);});
   L.push('  Helyszín-tévedések a fináléban: '+(S.placeTries||0));
+  L.push('  Kihallgatás: '+QUESTIONS.reduce((a,q,i)=>a+(S.interTries[i]||0),0)+' téves válasz, '+(S.returns||0)+' visszatérés a szobába (jegyzet helyett)'+(PRACTICE?' – gyakorló módban':''));
   L.push('');
   L.push('Reflexió:');
   REFLECT_Q.forEach((q,i)=>{L.push(`${i+1}. ${q}`); L.push('   '+(S.refl[i]||'–').replace(/\n/g,'\n   ')); L.push('');});
@@ -1117,7 +1206,8 @@ async function copyLog(){
 
 // ===== bevezető és tanári panel =====
 function openIntro(){
-  openModal(`<header><div class="kicker">Előzmények</div><h2>Egy cédula a szerkesztőségben</h2></header><div class="body">${INTRO}
+  const NOTE = PRACTICE ? '' : '<li><b>Vedd elő a Nyomozói jegyzetlapot és egy tollat!</b> A végén, a hídon kihallgatnak: ott már nem nyithatod meg a szoba dokumentumait, csak a saját jegyzeteidre támaszkodhatsz. Írd le a saját szavaiddal, amit fontosnak, furcsának vagy gyanúsnak találsz.</li>';
+  openModal(`<header><div class="kicker">Előzmények</div><h2>Egy cédula a szerkesztőségben</h2></header><div class="body">${INTRO.replace('{{NOTEHINT}}',NOTE)}
    <div class="namebox" style="margin-top:12px"><label>Név / csapatnév (a végén a naplóba kerül): <input id="iname" value="${esc(S.name||'')}" placeholder="pl. 11.B – Kovács Anna, Tóth Bence"></label></div>
    <div class="pactions"><button class="btn primary" id="go">${S.started?'Vissza a szobába':'Belépek a szobába'}</button>${(!TEACHER_MODE&&S.started)?'<button class="btn" id="reset">Új játék kezdése</button>':''}</div><div class="msg" id="rmsg"></div></div>`);
   if($('#reset')) $('#reset').onclick=()=>{ if($('#reset').dataset.c){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); } else { $('#reset').dataset.c='1'; $('#reset').textContent='Biztosan? Minden haladás törlődik – kattints még egyszer!'; } };
