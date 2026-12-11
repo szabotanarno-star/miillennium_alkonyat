@@ -162,8 +162,9 @@ footer.foot{color:#9fb5ae;font-size:.8rem;text-align:center;margin:16px 0 8px}
     <div class="slots" id="slots" aria-label="Összegyűjtött betűk"></div>
     <div class="topbtns">
       <span class="clock" id="clock">⌚ 15:12</span>
-      <button class="btn ghost" id="btnTeacher">Tanári tudnivalók</button>
+      
       <button class="btn ghost" id="btnStory">Előzmények</button>
+      <button class="btn ghost" id="btnCast">Szereplők</button>
     </div>
   </header>
 
@@ -833,12 +834,26 @@ const INTRO = `
 <p class="story"><b>Budapest, 1896. október 31., szombat, kora délután.</b> Az Ezredéves Országos Kiállítás utolsó napja. Ön a <i>Fővárosi Futár</i> ifjú riportere, és épp a zárónapról írna tudósítást, amikor a szerkesztőség portása egy gyűrött cédulát nyom a kezébe:</p>
 <div class="doc letter"><p>Tekintetes Úr! Kőszeghy Lenke kisasszony ma reggel nyomtalanul eltűnt. Az apja azt hiszi, megszöktették, Amerikába. A rendőrbiztoshoz ment. Én tudom, hogy nem így van – de nekem nem hisznek, cseléd vagyok. Jöjjön háromra a Teréz körút sarki házba, II. emelet, a cselédlépcsőn. Mielőtt késő lesz. – J.</p></div>
 <p class="story">Juli, a cselédlány beengedi Lenke szobájába. Alig kezd körülnézni, a lépcsőházból kopogó cipősarok hallatszik: hazaérkezett Irma néni, Lenke nagynénje. Juli rémülten kiperdül, a nagysága pedig – mit sem sejtve – <b>kívülről rázárja az ajtót</b>, a kulcsot zsebre vágja, és elsiet a rendőrbiztoshoz Kőszeghy úr után.</p>
-<p class="story">A kulcslyukon át Juli suttogása: „A kisasszonynak van egy pótkulcsa, a titkos dobozában az asztalon. A zára tízbetűs. A kisasszony mindent rejtvényekbe dugott, ahogy Sebestyén úr tanította neki – tíz tárgy, tíz betű. És még valamit: a kisasszony azt írta, ma este minden eldől…”</p>
+<p class="story">A kulcslyukon át Juli suttogása: „A kisasszonynak van egy pótkulcsa, a titkos dobozában az asztalon. A zára tízbetűs. A kisasszony mindent rejtvényekbe dugott, ahogy Sebestyén úr tanította neki – tíz tárgy, tíz betű.”</p>
+<p class="story">– Ki az a Sebestyén úr? – kérdezi a kulcslyuk felé.</p>
+<p class="story">– Sebestyén Ferenc, mérnök a Ganz gyárban. Tavasszal ismerkedtek meg a kisasszonnyal, azóta leveleznek – titokban, mert a nagyságos úr ki nem állhatja: azt mondja, egy „gépgyári mérnök” nem Kőszeghy lánynak való. A levelein csak egy „F.” betű áll. – Juli elhallgat. – És még valamit: a kisasszony azt írta, ma este minden eldől…</p>
 <p class="story">Az ablakon túl már narancsszínű az ég. Meg kell találnia Lenkét – és a szobából is ki kell jutnia.</p>
 <div class="box fun"><h5>Hogyan játssz?</h5><ul>
 {{NOTEHINT}}<li>Kattints a szoba tárgyaira. Tartsd nyitva a szemed, és nézz utána mindennek a nyomokhoz csatolt dokumentumokban – ott mindent megtalálsz, ami segít a rejtély megoldásában.</li>
 <li>A színes dobozok: <span style="color:#1f4a45">✎ magyarázat</span> · <span style="color:#8a6414">✦ érdekesség</span> · <span style="color:#7b3a5c">🔍 forráskritika</span> · <span style="color:#3d5a80">⟶ előretekintés</span> (amit 1896-ban még senki sem tudhatott – egy mai történész lábjegyzetei) · <span style="color:#8a5a12">⚖ vitatott értelmezés</span>.</li>
 <li>Elakadtál? Minden rejtvénynél két segítség kérhető. A rossz válasz sem baj: a visszajelzés megmutatja, mit érdemes újraolvasni.</li></ul></div>`;
+
+const CAST = `
+<p class="small">Amit a riporter Julitól és a nyomokból megtudott. (Minden szereplő kitalált.)</p>
+<table class="t">
+<tr><th>Kőszeghy Lenke</th><td>19 éves, egy elszegényedett nemesi (dzsentri) család lánya; ma reggel eltűnt. Ez az ő szobája.</td></tr>
+<tr><th>Sebestyén Ferenc</th><td>fiatal gépészmérnök a Ganz gyárban; Lenke titkos levelezőtársa – a levelein csak „F.” áll.</td></tr>
+<tr><th>Kőszeghy Tihamér</th><td>Lenke apja, minisztériumi fogalmazó; azt hiszi, a lányát megszöktették. A rendőrbiztoshoz ment.</td></tr>
+<tr><th>Irma néni</th><td>Lenke nagynénje; ő zárta rá az ajtót a riporterre – mit sem sejtve.</td></tr>
+<tr><th>Juli (Kováč Júlia)</th><td>cselédlány a Kőszeghy-háztartásban, felvidéki faluból jött; ő hívta a riportert.</td></tr>
+<tr><th>Ön</th><td>a <i>Fővárosi Futár</i> ifjú riportere.</td></tr>
+</table>
+<p class="small">A nyomozás során további szereplőkkel is találkozol – őket jegyezd fel a jegyzetlapodra!</p>`;
 
 const FINAL_LETTER = `<div class="doc letter"><span class="meta">A titkos doboz alján, a pótkulcs mellett</span>
 <p>Kedves Juli – vagy kedves Ismeretlen, ha nem Juli nyitotta ki.</p>
@@ -856,7 +871,7 @@ const PLACES = [
 
 const ARRIVAL = `
 <p class="story">A pótkulcs fordul a zárban. Lerohan a cselédlépcsőn, Juli a nyomában. A Nagykörúton villamosra ugranak, az Üllői útnál leszállnak, és futva vágnak át a Fővámház elé. A Duna fölött vörös a nap – épp most bukik a budai hegyek mögé.</p>
-<p class="story">A híd pesti kapuja előtt, a gázlámpa alatt két alak áll: Lenke, kalapban, kezében egy papírral – a magántanulói beiratkozás igazolásával –, és mellette egy magas, kissé ügyetlen fiatalember, aki éppen fél térdre ereszkedik a kövezeten.</p>
+<p class="story">A híd pesti kapuja előtt, a gázlámpa alatt két alak áll: Lenke, kalapban, kezében egy papírral – a magántanulói beiratkozás igazolásával –, és mellette egy magas, kissé ügyetlen fiatalember – Sebestyén Ferenc –, aki éppen fél térdre ereszkedik a kövezeten.</p>
 <p class="story">És ekkor a körút felől fiáker érkezik: Kőszeghy Tihamér száll ki belőle, Irma nénivel és a rendőrbiztossal.</p>`;
 
 const ENDING = `
@@ -917,20 +932,9 @@ const REFLECT_Q = [
  'Válassz két szereplőt (Juli, Jano, Kőszeghy úr, Ferenc, Lenke): hogyan látta volna mindegyik a millenniumi ünnepséget? Miben különbözne a két nézőpont?',
  'Melyik rejtvénynél kellett a legtöbbször visszaolvasnod? Mi segített végül – és mit csinálnál legközelebb másképp?'];
 
-const TEACHER = `
-<p><b>Cél:</b> a dualizmus kori társadalom, életmód és a millennium ismereteinek <i>tanítása</i> egy nyomozásos keretben: minden rejtvény megoldásához szükséges információ ott van az adott tárgy történetében és kitérőiben – előzetes tudás nem kell, a feladatok szövegértésre, adatkezelésre, számolásra és forráskritikára épülnek.</p>
-<p><b>Időigény:</b> kb. 60–90 perc; párban vagy 3 fős csoportban a legjobb. A tárgyak tetszőleges sorrendben megoldhatók. Az előrehaladást a böngésző menti (ugyanazon a gépen folytatható).</p>
-<p><b>Lefedett tartalom (a segédanyag és a vázlat alapján):</b> közlekedés (omnibusz → földalatti), 1873-as egyesítés, Közmunkák Tanácsa, funkcionális negyedek, város–vidék kettőssége, transzformátor; földalatti és forráskritika (London 1890); cselédtörvény, agrárproletár-csoportok; kivándorlás (okok, jelleg, nemzetiségi arányok, Ellis Island, karikatúra), kubikosok, agrármozgalmak; dzsentri, úri középosztály, arisztokrácia, birtokszerkezet 1895, hold–hektár, földkérdés; Eötvös 1868, Trefort 1883, nők felsőoktatása, Hugonnai, nyelvpolitika; millenniumi év eseményei, Hajós, Vígszínház, mozi, kávéház, sport, turizmus; historizmus–szecesszió, Lechner, Zsolnay; Budapest népessége, asszimiláció, munkáslakás, foglalkozási szerkezet, torlódott társadalom; a millennium kettős értékelése.</p>
-<p><b>Fikció és tény:</b> Kőszeghy Lenke, Sebestyén Ferenc és István, Juli, Jano, Kőszeghy Tihamér, Irma néni, Weisz Mór, Hegedűs Ödön, Novák János és a <i>Fővárosi Futár</i> kitaláltak. Valós személyek csak hivatkozásként szerepelnek, kitalált párbeszédben nem.</p>
-<p><b>Jelölések:</b> ⟶ <i>Előretekintés</i> = 1896 után történt (a történet idejében még ismeretlen); ⚖ <i>Vitatott értelmezés</i> = a torlódott társadalom modellje, az asszimiláció és a kivándorlás súlya, a nyelvpolitika szándékossága, a millennium értékelése.</p>
-<p><b>A segédanyagon túl ellenőrzött dátumok:</b> Ezredéves Kiállítás 1896. május 2. – október 31.; első budapesti filmvetítés a Royal szálló kávéházában 1896. május 10. (belépő 50 krajcár); Ferenc József híd átadása 1896. október 4. (ezüst szegecs); Iparművészeti Múzeum: zárókőletétel 1896. október 25., nyilvános megnyitás 1897; első villamos 1887. november 28. (Nyugati–Király utca, 1 km, alsóvezetékes); Hajós Alfréd győzelmei 1896. április 11. Vígszínház: megnyitás 1896. május 1., Jókai-bemutatóval, Fellner és Helmer tervei szerint.</p>
-<p><b>Egyszerűsítések:</b> a 2. tárgy öveit a segédanyag négyes felosztása szerint kezeli (a Belvárost és a Lipótvárost együtt); a 10. tárgy modellszámai kerekített, szemléltető becslések. A „kivándorlók között” adatsor 1899–1913-ra vonatkozik, ezért előretekintésként szerepel.</p>
-<p><b>Képek:</b> a segédanyag (pptx) képei; a mai fotók jelölve vannak.</p>
-<p><b>Jegyzetelés és kihallgatás:</b> a nyomozás elején osszuk ki a <i>Nyomozói jegyzetlapot</i> (külön PDF), még a bevezető elolvasása előtt. A finálé után, a hídon 8 kérdéses kihallgatás következik: mindegyik kérdés két tárgy ismereteit kapcsolja össze. Ilyenkor a szoba dokumentumai csak „visszatéréssel” nyithatók meg; minden visszatérés 5 perccel késlelteti a történetet, és bekerül a diák naplójába (nem pontlevonás, hanem visszajelzés arról, mennyire használható a jegyzete). A telefonos képernyőfotó tilalmát érdemes az elején kimondani.</p>
-<p><b>Gyakorló mód:</b> ha a link végére <code>#gyakorlas</code> kerül, a kihallgatás alatt is szabadon megnyithatók a dokumentumok, és a bevezető nem kéri a jegyzetlapot (otthoni ismétléshez).</p>
-<p><b>Lezárás:</b> a játék végén három metakognitív reflexiós kérdés van; a válaszok és a statisztika (segítségek, próbálkozások) egy gombnyomással vágólapra másolhatók, így beilleszthetők e-mailbe, Classroomba vagy dokumentumba.</p>`;
+const TEACHER = '';
 
-const TEACHER_MODE = true;
+const TEACHER_MODE = false;
 // ===== állapot =====
 const KEY='millennium-szabaduloszoba-v1';
 let S={name:'',started:false,solved:{},hints:{},tries:{},lockOpen:false,placeDone:false,placeTries:0,refl:['','',''],startedAt:null,interDone:false,interOk:{},interTries:{},returns:0};
@@ -1220,6 +1224,7 @@ function openTeacher(){
 }
 if(document.getElementById('btnTeacher')) $('#btnTeacher').onclick=openTeacher;
 $('#btnStory').onclick=openIntro;
+$('#btnCast').onclick=()=>openModal(`<header><div class="kicker">Kik ezek az emberek?</div><h2>Szereplők</h2></header><div class="body">${CAST}<div class="pactions"><button class="btn" onclick="closeModal()">Vissza a szobába</button></div></div>`);
 
 document.querySelectorAll('svg .hot').forEach(g=>{
   g.addEventListener('click',()=>openSt(g.dataset.st));
